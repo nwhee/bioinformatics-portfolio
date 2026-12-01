@@ -97,7 +97,7 @@ stopifnot(all(colnames(counts) == rownames(coldata)))
 coldata$exp  <- factor(coldata$exp)
 coldata$cell <- factor(coldata$cell)
 
-coldata$exp <- relevel(coldata$exp, ref = "ctrl_level")
+coldata$exp <- relevel(coldata$exp, ref = ctrl_level)
 
 ## 8. Assemble the DESeqDataSet
 dds <- DESeqDataSetFromMatrix(
@@ -113,7 +113,7 @@ dds <- dds[keep_genes, ]
 
 # Save dds object for use in next file
 metadata(dds)$settings <- list(
-  contrast = c("exp", "trt_level", "ctrl_level"),   # variable, treatment level, reference level
+  contrast = c("exp", trt_level, ctrl_level),   # variable, treatment level, reference level
   padj_cutoff = 0.05,
   lfc_cutoff  = 1,
   orgdb       = "org.Hs.eg.db"

@@ -6,6 +6,17 @@ date: "`r Sys.Date()`"
 output: html_document
 ---
 
+## 0. Load the DESeq2 object
+
+`04_build_dds.R` saved the DESeq2 object, along with its settings (contrast and
+cutoffs), to `dds.rds` in the output folder. `readRDS()` loads it back.
+``` {r}
+library(DESeq2)
+
+out_dir <- params$out_dir
+dds <- readRDS(file.path(out_dir, "dds.rds"))
+```
+
 ## 1. Transform the counts for PCA
 
 PCA assumes variables are on a comparable scale. Raw counts are not: highly
@@ -27,7 +38,10 @@ is what you want for an unbiased look at your samples.
 ## 2. Plot the PCA
 
 ```{r pca, fig.width=6, fig.height=4}
-plotPCA(vsd, intgroup = "dex")
+pca <- plotPCA(vsd, intgroup = "exp")
+pca
+
+
 ```
 
 And colored by cell line instead:
