@@ -1,5 +1,20 @@
 # *Generating a metadata table and DESeq2 object*
 
+# Usage: Rscript 04_build_dds.R <sample_sheet> <treatment> <control>
+# Example: Rscript 04_build_dds.R samples.csv dex untrt
+# The sample sheet is a CSV with the columns sample, cell, condition.
+# Output is saved to results/<treatment>/
+
+## 0. Read the command-line arguments
+args <- commandArgs(trailingOnly = TRUE)
+stopifnot("Usage: Rscript 04_build_dds.R <sample_sheet> <treatment> <control>" =
+            length(args) == 3)
+
+sample_sheet <- args[1]
+trt_level    <- args[2]
+ctrl_level   <- args[3]
+out_dir      <- file.path("results", trt_level)
+
 ## 1. Load the package
 if (!requireNamespace("BiocManager", quietly = TRUE))
     install.packages("BiocManager", repos = "https://cloud.r-project.org")
@@ -32,14 +47,15 @@ bam_suffix <- "_Aligned.sortedByCoord.out.bam"
 colnames(counts_raw) <- sub(bam_suffix, "", basename(colnames(counts_raw)), fixed = TRUE)
 
 ## 3. Keep only the samples we need
-# Four untreated (control) samples
-control_ids <- c()
+# Read the sample sheet and confirm both conditions are in it
+samples <- read.csv(sample_sheet, stringsAsFactors = FALSE)
+stopifnot(c(ctrl_level, trt_level) %in% samples$condition)
 
-# Four experimental samples
-exp_ids <- c()
+# Keep the control and treated samples, controls first
+samples <- samples[samples$condition %in% c(ctrl_level, trt_level), ]
+samples <- samples[order(samples$condition != ctrl_level), ]
 
-# Combine, controls first
-keep_ids <- c(control_ids, exp_ids)
+keep_ids <- samples$sample
 keep_ids
 
 # Before subsetting, confirm that every one of these is actually present in the file. This is a habit worth building: check first, subset second.
@@ -51,7 +67,7 @@ counts <- counts_raw[, keep_ids]
 ## 4. Rename the columns
 # Use names that encode the cell line and the treatment.
 # Make sure that new_names is in the same order as keep_ids
-new_names <- c()
+new_names <- paste(samples$cell, samples$condition, sep = "_")
 colnames(counts) <- new_names
 
 ## 5. Convert to a matrix of integers
@@ -64,9 +80,9 @@ stopifnot(all(counts == round(counts)))
 # sample was treated.
 coldata <- data.frame(
   # the list of samples
-  cell = c(),
+  cell = samples$cell,
   # the corresponding condition of each sample
-  exp  = c(),
+  exp  = samples$condition,
   row.names = colnames(counts)
 )
 
@@ -81,7 +97,7 @@ stopifnot(all(colnames(counts) == rownames(coldata)))
 coldata$exp  <- factor(coldata$exp)
 coldata$cell <- factor(coldata$cell)
 
-coldata$exp <- relevel(coldata$exp, ref = "untrt")
+coldata$exp <- relevel(coldata$exp, ref = "ctrl_level")
 
 ## 8. Assemble the DESeqDataSet
 dds <- DESeqDataSetFromMatrix(
@@ -97,11 +113,12 @@ dds <- dds[keep_genes, ]
 
 # Save dds object for use in next file
 metadata(dds)$settings <- list(
-  contrast = c("exp", "trt", "untrt"),   # variable, treatment level, reference level
+  contrast = c("exp", "trt_level", "ctrl_level"),   # variable, treatment level, reference level
   padj_cutoff = 0.05,
   lfc_cutoff  = 1,
   orgdb       = "org.Hs.eg.db"
 )
 
-dir.create("results", showWarnings = FALSE)
-saveRDS(dds, "results/dds.rds")
+dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+write.csv(coldata, file.path(out_dir, "metadata.csv"))
+saveRDS(dds, file.path(out_dir,"dds.rds"))

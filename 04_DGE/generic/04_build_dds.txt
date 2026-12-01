@@ -1,0 +1,4 @@
+# Run the following command before you run 04_build_dds.R
+Rscript 04_build_dds.R samples.csv <treatment_name> <control_name>
+
+# Also, edit samples.csv with the list of samples, cells, and conditions, and make sure this command matches it
