@@ -36,7 +36,7 @@ GENOME_DIR="GenomeDir"
 FASTQ_DIR="fastq_files"
 
 # Directory for the results
-OUT_DIR="aligned_output"
+OUT_DIR="bams"
 
 # Create the output directory if it doesn't already exist
 mkdir -p "$OUT_DIR"
