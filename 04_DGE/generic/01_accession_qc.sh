@@ -12,8 +12,6 @@
 
 #SBATCH -e accession_qc_%j.err
 
-#SBATCH -t 8:00:00
-
 #SBATCH --mem=16G
 
 

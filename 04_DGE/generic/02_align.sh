@@ -57,6 +57,6 @@ for read1 in "$FASTQ_DIR"/*_1.fastq; do
              --outFileNamePrefix "$OUT_DIR/${sample}_" \
              --outSAMtype BAM SortedByCoordinate \
 	     --quantMode GeneCounts \
-             --limitBAMsortRAM 40000000000
+             --limitBAMsortRAM 20000000000
 
 done

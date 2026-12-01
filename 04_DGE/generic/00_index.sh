@@ -2,13 +2,17 @@
 
 #SBATCH -J indexing
 
-#SBATCH -N 2
+#SBATCH -N 1
 
 #SBATCH -n 16
 
-#SBATCH -o output_%j.txt
+#SBATCH --cpus-per-task=16
 
-#SBATCH -e error_%j.txt
+#SBATCH --mem=32G
+
+#SBATCH -o index_%j.txt
+
+#SBATCH -e index_%j.txt
 
 #SBATCH -t 24:00:00
 
