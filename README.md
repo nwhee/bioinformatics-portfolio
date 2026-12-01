@@ -27,7 +27,15 @@ Data files will generally be located in the corresponding folder in: /courses/BI
 01_UNIX_HPC:
 - located in the 01_UNIX_HPC folder
 - path: /courses/BIOL2406.202710/students/ding.jo/bioinformatics-portfolio/01_UNIX_HPC
+
 02_Explore:
 - located in the 02_Explore folder
 - path: /courses/BIOL2406.202710/students/ding.jo/bioinformatics-portfolio/02_Explore
 
+03_RStudio:
+- located in the 03_RStudio folder
+- path: /courses/BIOL2406.202710/students/ding.jo/bioinformatics-portfolio/03_RStudio
+
+04_DGE:
+- located in the 04_DGE folder
+- path: /courses/BIOL2406.202710/students/ding.jo/bioinformatics-portfolio/04_DGE
