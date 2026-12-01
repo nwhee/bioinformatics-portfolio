@@ -17,6 +17,9 @@
 
 # *Accessing the required data*
 
+# Stop job from running after error
+set -euo pipefail
+
 module load sratoolkit/12Dec2024
 
 # edit the accession numbers in accession.txt to change the files that are accessed
@@ -26,13 +29,8 @@ for f in sra_files/SRR*/SRR*.sra; do
         fasterq-dump --split-3 --threads 4 --outdir fastq_files --temp /tmp "$f"
 done
 
-fasterq-dump --split-3 --threads 4 --outdir fastq_files --temp /tmp sra_files/SRR*/SRR*.sra
-
 
 # *Assessing the quality of the fastq files*
-
-# Stop job from running after error
-set -euo pipefail
 
 # Clear previously loaded modules
 module purge

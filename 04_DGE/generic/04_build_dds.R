@@ -2,7 +2,7 @@
 
 ## 1. Load the package
 if (!requireNamespace("BiocManager", quietly = TRUE))
-    install.packages("BiocManager")
+    install.packages("BiocManager", repos = "https://cloud.r-project.org")
 
 pkgs <- c("DESeq2")
 
@@ -97,7 +97,7 @@ dds <- dds[keep_genes, ]
 
 # Save dds object for use in next file
 metadata(dds)$settings <- list(
-  contrast = c("exp", "trt", "untrt")   # variable, treatment level, reference level
+  contrast = c("exp", "trt", "untrt"),   # variable, treatment level, reference level
   padj_cutoff = 0.05,
   lfc_cutoff  = 1,
   orgdb       = "org.Hs.eg.db"

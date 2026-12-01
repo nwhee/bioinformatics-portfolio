@@ -4,11 +4,11 @@
 
 #SBATCH -N 1
 
-#SBATCH -n 16
+#SBATCH -n 1
 
 #SBATCH --cpus-per-task=16
 
-#SBATCH --mem=32G
+#SBATCH --mem=64G
 
 #SBATCH -o index_%j.txt
 
