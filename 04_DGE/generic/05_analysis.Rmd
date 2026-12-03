@@ -5,7 +5,7 @@ author:
 date: "`r Sys.Date()`"
 output: html_document
 params:
-	out_dir: "results/treatment"
+  out_dir: "results/treatment"
 ---
 
 ## 0. Load the DESeq2 object
@@ -93,6 +93,8 @@ library(org.Hs.eg.db)
 
 # Match the gene symbols to the FB#
 sigs.df$symbol <- mapIds(org.Hs.eg.db, keys = rownames(sigs.df), keytype = "ENSEMBL", column = "SYMBOL")
+# Use the Ensembl ID for any gene without a symbol
+sigs.df$symbol <- ifelse(is.na(sigs.df$symbol), rownames(sigs.df), sigs.df$symbol)
 sigs.df
 
 # adjusted p-value
@@ -114,7 +116,7 @@ h <- Heatmap(mat.z, cluster_rows = T, cluster_columns = T, column_labels = colna
 h
 
 # Save heatmap
-png(file.path(out)dir, "my_heatmap.png"), width = 800, heigh = 1000, res = 150)
+png(file.path(out_dir, "my_heatmap.png"), width = 800, heigh = 1400, res = 150)
 draw(h)
 dev.off()
 
