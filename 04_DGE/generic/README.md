@@ -4,7 +4,9 @@
 
 Edit the parts of files listed in "Places to edit"
 
+In the command line, run $ bash run_pipeline.sh 
 
+If you wish to run each part of the pipeline manually, or the pipeline failed partway through so you don't need to run the earlier parts, you can copy the relevant lines in run_pipeline.sh and paste them in the command line.
 
 ## Places to edit
 
