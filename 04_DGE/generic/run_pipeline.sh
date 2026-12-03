@@ -8,18 +8,33 @@
 
 set -euo pipefail
 
+# Install any missing R packages now, on the login node. Compute nodes may not
+# have internet access, so the R step can't download packages itself.
+# Use the same R module as 04_build_dds.sh.
+module load R/4.4.1
+Rscript -e 'dir.create(Sys.getenv("R_LIBS_USER"), recursive = TRUE, showWarnings = FALSE)'
+Rscript -e '
+  options(timeout = 3600)
+  if (!requireNamespace("BiocManager", quietly = TRUE))
+    install.packages("BiocManager", repos = "https://cloud.r-project.org")
+  pkgs <- c("DESeq2", "org.Hs.eg.db", "AnnotationDbi", "ComplexHeatmap", "rmarkdown")
+  missing <- pkgs[!vapply(pkgs, requireNamespace, logical(1), quietly = TRUE)]
+  if (length(missing) > 0)
+    BiocManager::install(missing, update = FALSE, ask = FALSE)
+'
+
 # Downloading/QC and indexing don't depend on each other, so they run at the same time
 index=$(sbatch --parsable 00_index.sh)
 qc=$(sbatch --parsable 01_accession_qc.sh)
 
 # Aligning needs both the fastq files and the genome index
-align=$(sbatch --parsable --dependency=afterok:$qc:$index 02_align.sh)
+align=$(sbatch --parsable --kill-on-invalid-dep=yes --dependency=afterok:$qc:$index 02_align.sh)
 
 # Counting needs the bam files
-counts=$(sbatch --parsable --dependency=afterok:$align 03_counts.sh)
+counts=$(sbatch --parsable --kill-on-invalid-dep=yes --dependency=afterok:$align 03_counts.sh)
 
 # The DESeq2 analysis needs the counts table
-dds=$(sbatch --parsable --dependency=afterok:$counts 04_build_dds.sh)
+dds=$(sbatch --parsable --kill-on-invalid-dep=yes --dependency=afterok:$counts 04_build_dds.sh)
 
 echo "Submitted: qc=$qc index=$index align=$align counts=$counts dds=$dds"
 echo "Check progress with: squeue -u \$USER"

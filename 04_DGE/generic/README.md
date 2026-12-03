@@ -6,10 +6,6 @@ Edit the parts of files listed in "Places to edit"
 
 
 
-# Run the following command before you run 04_build_dds.R
-# Make sure it matches samples.csv
-Rscript 04_build_dds.R samples.csv <treatment_name> <control_name>
-
 ## Places to edit
 
 accession.txt: 
