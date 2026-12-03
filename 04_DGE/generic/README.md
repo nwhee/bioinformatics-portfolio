@@ -25,3 +25,5 @@ samples.csv
 - List of samples, cells, and conditions
 - Example list provided
 
+04_build_dds.sh
+- TREATMENT and CONTROL
