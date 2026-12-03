@@ -19,7 +19,7 @@ out_dir      <- file.path("results", trt_level)
 if (!requireNamespace("BiocManager", quietly = TRUE))
     install.packages("BiocManager", repos = "https://cloud.r-project.org")
 
-pkgs <- c("DESeq2", "org.Hs.eg.db")
+pkgs <- c("DESeq2", "org.Hs.eg.db", "rmarkdown")
 
 for (p in pkgs) {
   if (!requireNamespace(p, quietly = TRUE)) {
@@ -122,6 +122,11 @@ metadata(dds)$settings <- list(
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 write.csv(coldata, file.path(out_dir, "metadata.csv"))
 saveRDS(dds, file.path(out_dir,"dds.rds"))
+
+# Run the analysis on this dds object; results go to the same folder
+rmarkdown::render("05_analysis.Rmd",
+                  params = list(out_dir = out_dir),
+                  output_dir = out_dir)
 
 
 ## *Add gene symbols*

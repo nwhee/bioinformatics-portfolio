@@ -4,6 +4,8 @@ dataset:
 author: 
 date: "`r Sys.Date()`"
 output: html_document
+params:
+	out_dir: "results/treatment"
 ---
 
 ## 0. Load the DESeq2 object
@@ -41,7 +43,10 @@ is what you want for an unbiased look at your samples.
 pca <- plotPCA(vsd, intgroup = "exp")
 pca
 
-
+# Save PCA plot
+png(file.path(out_dir, "pca.png"), width = 1200, height = 800, res = 150)
+print(pca)
+dev.off()
 ```
 
 And colored by cell line instead:
@@ -65,14 +70,14 @@ sigs.s
 sigs.df <- as.data.frame(sigs.s)
 sigs.df
 
-top50 <- rownames(sigs.df)[1:50]
+top50 <- head(rownames(sigs.df), 50)
 top50
 
 if (!requireNamespace("BiocManager", quietly = TRUE))
-    install.packages("BiocManager")
+    install.packages("BiocManager", repos = "https://cloud.r-project.org")
 
 # Install the annotation interface package
-pkgs <- c("AnnotationDbi", "ComplexHeatmap")
+pkgs <- c("AnnotationDbi", "org.Hs.eg.db", "ComplexHeatmap")
 
 for (p in pkgs) {
   if (!requireNamespace(p, quietly = TRUE)) {
@@ -97,8 +102,8 @@ adj_p_value <- 0.05 / length(vsd)
 mat <- counts(dds, normalized = TRUE)[top50, ]
 mat.z <- t(apply(mat, 1, scale))
 
-# Transform the matrix (switch rows and columns)
-colnames(mat.z) <- rownames(coldata)
+# # apply() drops the sample names, so put them back
+colnames(mat.z) <- colnames(mat)
 mat.z
 
 # BiocManager::install("ComplexHeatmap")
@@ -109,10 +114,10 @@ h <- Heatmap(mat.z, cluster_rows = T, cluster_columns = T, column_labels = colna
 h
 
 # Save heatmap
-png("my_heatmap.png", width = 800, heigh = 1000, res = 150)
+png(file.path(out)dir, "my_heatmap.png"), width = 800, heigh = 1000, res = 150)
 draw(h)
 dev.off()
 
 # Save dataframe of significant results
-write.csv(sigs.df, file = "sigs_df.csv")
+write.csv(sigs.df, file = file.path(out_dir, "sigs_df.csv"))
 ```
