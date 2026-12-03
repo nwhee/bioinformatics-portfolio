@@ -19,7 +19,7 @@ out_dir      <- file.path("results", trt_level)
 if (!requireNamespace("BiocManager", quietly = TRUE))
     install.packages("BiocManager", repos = "https://cloud.r-project.org")
 
-pkgs <- c("DESeq2")
+pkgs <- c("DESeq2", "org.Hs.eg.db")
 
 for (p in pkgs) {
   if (!requireNamespace(p, quietly = TRUE)) {
@@ -92,8 +92,8 @@ coldata <- data.frame(
 stopifnot(all(colnames(counts) == rownames(coldata)))
 
 ## 7. Set the reference level
-# R orders factor levels alphabetically, which would make `trt` the reference and
-# report fold changes as "untreated relative to treated." If you want the opposite:
+# R orders factor levels alphabetically, which could make `trt` the reference and
+# report fold changes as "untreated relative to treated." To ensure the opposite:
 coldata$exp  <- factor(coldata$exp)
 coldata$cell <- factor(coldata$cell)
 
@@ -122,3 +122,34 @@ metadata(dds)$settings <- list(
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 write.csv(coldata, file.path(out_dir, "metadata.csv"))
 saveRDS(dds, file.path(out_dir,"dds.rds"))
+
+
+## *Add gene symbols*
+
+# Load libraries
+library(org.Hs.eg.db)
+
+# Copy of the counts table to add gene symbols to (leaves counts_raw unchanged for DESeq2)
+counts_symb <- counts_raw
+
+# Extract ENSG IDs from row names
+ensg_ids <- rownames(counts_symb)
+
+# Convert ENSG to gene symbols using org.Hs.eg.db
+gene_symbols <- mapIds(org.Hs.eg.db,
+                       keys = ensg_ids,
+                       column = "SYMBOL",
+                       keytype = "ENSEMBL",
+                       multiVals = "first")
+
+# Add gene symbols as a new column in counts_symb
+counts_symb$Gene_Symbol <- gene_symbols
+
+# Reorder columns to put Gene_Symbol first
+counts_symb <- counts_symb[, c("Gene_Symbol", setdiff(names(counts_symb), "Gene_Symbol"))]
+
+# Optional: Remove rows where gene symbol is NA
+counts_symb <- counts_symb[!is.na(counts_symb$Gene_Symbol), ]
+
+# Save the updated table
+write.csv(counts_symb, "counts_gene_symb.csv", row.names = TRUE)
