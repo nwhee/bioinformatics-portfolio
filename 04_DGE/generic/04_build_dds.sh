@@ -30,4 +30,7 @@ module purge
 # Option A (R module):
 module load R/4.4.1
 
+# Make sure a personal R library exists, so packages can be installed in a batch job
+Rscript -e 'dir.create(Sys.getenv("R_LIBS_USER"), recursive = TRUE, showWarnings = FALSE)'
+
 Rscript 04_build_dds.R samples.csv "$TREATMENT" "$CONTROL"
