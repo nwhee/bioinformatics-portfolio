@@ -12,7 +12,7 @@
 
 #SBATCH -e build_dds_%j.txt
 
-#SBATCH -t 02:00:00
+#SBATCH -t 12:00:00
 
 # *Building the DESeq2 object and running the analysis*
 # Runs 04_build_dds.R, which also renders 05_analysis.Rmd.

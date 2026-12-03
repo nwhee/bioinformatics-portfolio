@@ -124,9 +124,17 @@ write.csv(coldata, file.path(out_dir, "metadata.csv"))
 saveRDS(dds, file.path(out_dir,"dds.rds"))
 
 # Run the analysis on this dds object; results go to the same folder
-rmarkdown::render("05_analysis.Rmd",
-                  params = list(out_dir = out_dir),
-                  output_dir = out_dir)
+if (rmarkdown::pandoc_available()) {
+  # Builds the HTML report (needs pandoc)
+  rmarkdown::render("05_analysis.Rmd",
+                    params = list(out_dir = out_dir),
+                    output_dir = out_dir)
+} else {
+  # No pandoc: run the same code with knitr and save a Markdown report instead
+  params <- list(out_dir = out_dir)
+  knitr::opts_chunk$set(fig.path = file.path(out_dir, "figure", ""))
+  knitr::knit("05_analysis.Rmd", output = file.path(out_dir, "05_analysis.md"))
+}
 
 
 ## *Add gene symbols*
