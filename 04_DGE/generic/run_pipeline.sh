@@ -15,12 +15,19 @@ module load R/4.4.1
 Rscript -e 'dir.create(Sys.getenv("R_LIBS_USER"), recursive = TRUE, showWarnings = FALSE)'
 Rscript -e '
   options(timeout = 3600)
+  # Get ready-built Linux packages so nothing has to be compiled
+  # (compiling fs and png needs tools the cluster does not have)
+  options(repos = c(CRAN = "https://packagemanager.posit.co/cran/__linux__/rhel9/latest"),
+    HTTPUserAgent = sprintf("R/%s R (%s)", getRversion(),
+      paste(getRversion(), R.version$platform, R.version$arch, R.version$os)))
   if (!requireNamespace("BiocManager", quietly = TRUE))
-    install.packages("BiocManager", repos = "https://cloud.r-project.org")
-  pkgs <- c("DESeq2", "org.Hs.eg.db", "AnnotationDbi", "ComplexHeatmap", "rmarkdown")
+    install.packages("BiocManager")
+  pkgs <- c("DESeq2", "org.Hs.eg.db", "AnnotationDbi", "ComplexHeatmap", "rmarkdown", "ragg")
   missing <- pkgs[!vapply(pkgs, requireNamespace, logical(1), quietly = TRUE)]
   if (length(missing) > 0)
     BiocManager::install(missing, update = FALSE, ask = FALSE)
+  stopifnot("Some R packages failed to install" =
+    all(vapply(pkgs, requireNamespace, logical(1), quietly = TRUE)))
 '
 
 # Downloading/QC and indexing don't depend on each other, so they run at the same time

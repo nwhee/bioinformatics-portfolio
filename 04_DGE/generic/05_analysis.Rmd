@@ -8,6 +8,11 @@ params:
   out_dir: "results/treatment"
 ---
 
+``` {r setup, include = FALSE, dev = "ragg_png"}
+# This cluster's R can't make PNGs itself, so use the ragg package for all plots
+knitr::opts_chunk$set(dev = "ragg_png")
+```
+
 ## 0. Load the DESeq2 object
 
 `04_build_dds.R` saved the DESeq2 object, along with its settings (contrast and
@@ -44,7 +49,7 @@ pca <- plotPCA(vsd, intgroup = "exp")
 pca
 
 # Save PCA plot
-png(file.path(out_dir, "pca.png"), width = 1200, height = 800, res = 150)
+ragg::agg_png(file.path(out_dir, "pca.png"), width = 1200, height = 800, res = 150)
 print(pca)
 dev.off()
 ```
@@ -116,7 +121,7 @@ h <- Heatmap(mat.z, cluster_rows = T, cluster_columns = T, column_labels = colna
 h
 
 # Save heatmap
-png(file.path(out_dir, "my_heatmap.png"), width = 800, heigh = 1400, res = 150)
+ragg::agg_png(file.path(out_dir, "my_heatmap.png"), width = 800, height = 1400, res = 150)
 draw(h)
 dev.off()
 
