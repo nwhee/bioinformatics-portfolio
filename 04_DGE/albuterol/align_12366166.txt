@@ -1,0 +1,64 @@
+	/courses/BIOL2406.202710/shared/star_env/bin/STAR-avx2 --genomeDir GenomeDir --readFilesIn fastq_files/SRR1039508_1.fastq fastq_files/SRR1039508_2.fastq --runThreadN 16 --outFileNamePrefix bams/SRR1039508_ --outSAMtype BAM SortedByCoordinate --quantMode GeneCounts --limitBAMsortRAM 20000000000
+	STAR version: 2.7.11b   compiled: 2025-11-14T12:06:42+0000 :/opt/conda/conda-bld/star_1763121846936/work/source
+Dec 03 10:42:12 ..... started STAR run
+Dec 03 10:42:12 ..... loading genome
+Dec 03 10:43:09 ..... started mapping
+Dec 03 10:44:50 ..... finished mapping
+Dec 03 10:44:52 ..... started sorting BAM
+Dec 03 10:45:31 ..... finished successfully
+	/courses/BIOL2406.202710/shared/star_env/bin/STAR-avx2 --genomeDir GenomeDir --readFilesIn fastq_files/SRR1039510_1.fastq fastq_files/SRR1039510_2.fastq --runThreadN 16 --outFileNamePrefix bams/SRR1039510_ --outSAMtype BAM SortedByCoordinate --quantMode GeneCounts --limitBAMsortRAM 20000000000
+	STAR version: 2.7.11b   compiled: 2025-11-14T12:06:42+0000 :/opt/conda/conda-bld/star_1763121846936/work/source
+Dec 03 10:45:34 ..... started STAR run
+Dec 03 10:45:34 ..... loading genome
+Dec 03 10:45:56 ..... started mapping
+Dec 03 10:47:36 ..... finished mapping
+Dec 03 10:47:37 ..... started sorting BAM
+Dec 03 10:48:14 ..... finished successfully
+	/courses/BIOL2406.202710/shared/star_env/bin/STAR-avx2 --genomeDir GenomeDir --readFilesIn fastq_files/SRR1039512_1.fastq fastq_files/SRR1039512_2.fastq --runThreadN 16 --outFileNamePrefix bams/SRR1039512_ --outSAMtype BAM SortedByCoordinate --quantMode GeneCounts --limitBAMsortRAM 20000000000
+	STAR version: 2.7.11b   compiled: 2025-11-14T12:06:42+0000 :/opt/conda/conda-bld/star_1763121846936/work/source
+Dec 03 10:48:16 ..... started STAR run
+Dec 03 10:48:17 ..... loading genome
+Dec 03 10:50:18 ..... started mapping
+Dec 03 10:52:25 ..... finished mapping
+Dec 03 10:52:26 ..... started sorting BAM
+Dec 03 10:53:13 ..... finished successfully
+	/courses/BIOL2406.202710/shared/star_env/bin/STAR-avx2 --genomeDir GenomeDir --readFilesIn fastq_files/SRR1039514_1.fastq fastq_files/SRR1039514_2.fastq --runThreadN 16 --outFileNamePrefix bams/SRR1039514_ --outSAMtype BAM SortedByCoordinate --quantMode GeneCounts --limitBAMsortRAM 20000000000
+	STAR version: 2.7.11b   compiled: 2025-11-14T12:06:42+0000 :/opt/conda/conda-bld/star_1763121846936/work/source
+Dec 03 10:53:16 ..... started STAR run
+Dec 03 10:53:16 ..... loading genome
+Dec 03 10:53:41 ..... started mapping
+Dec 03 10:56:27 ..... finished mapping
+Dec 03 10:56:28 ..... started sorting BAM
+Dec 03 10:57:32 ..... finished successfully
+	/courses/BIOL2406.202710/shared/star_env/bin/STAR-avx2 --genomeDir GenomeDir --readFilesIn fastq_files/SRR1039516_1.fastq fastq_files/SRR1039516_2.fastq --runThreadN 16 --outFileNamePrefix bams/SRR1039516_ --outSAMtype BAM SortedByCoordinate --quantMode GeneCounts --limitBAMsortRAM 20000000000
+	STAR version: 2.7.11b   compiled: 2025-11-14T12:06:42+0000 :/opt/conda/conda-bld/star_1763121846936/work/source
+Dec 03 10:57:35 ..... started STAR run
+Dec 03 10:57:35 ..... loading genome
+Dec 03 10:57:50 ..... started mapping
+Dec 03 10:59:26 ..... finished mapping
+Dec 03 10:59:27 ..... started sorting BAM
+Dec 03 11:00:07 ..... finished successfully
+	/courses/BIOL2406.202710/shared/star_env/bin/STAR-avx2 --genomeDir GenomeDir --readFilesIn fastq_files/SRR1039518_1.fastq fastq_files/SRR1039518_2.fastq --runThreadN 16 --outFileNamePrefix bams/SRR1039518_ --outSAMtype BAM SortedByCoordinate --quantMode GeneCounts --limitBAMsortRAM 20000000000
+	STAR version: 2.7.11b   compiled: 2025-11-14T12:06:42+0000 :/opt/conda/conda-bld/star_1763121846936/work/source
+Dec 03 11:00:09 ..... started STAR run
+Dec 03 11:00:09 ..... loading genome
+Dec 03 11:00:24 ..... started mapping
+Dec 03 11:02:13 ..... finished mapping
+Dec 03 11:02:14 ..... started sorting BAM
+Dec 03 11:03:03 ..... finished successfully
+	/courses/BIOL2406.202710/shared/star_env/bin/STAR-avx2 --genomeDir GenomeDir --readFilesIn fastq_files/SRR1039520_1.fastq fastq_files/SRR1039520_2.fastq --runThreadN 16 --outFileNamePrefix bams/SRR1039520_ --outSAMtype BAM SortedByCoordinate --quantMode GeneCounts --limitBAMsortRAM 20000000000
+	STAR version: 2.7.11b   compiled: 2025-11-14T12:06:42+0000 :/opt/conda/conda-bld/star_1763121846936/work/source
+Dec 03 11:03:06 ..... started STAR run
+Dec 03 11:03:06 ..... loading genome
+Dec 03 11:03:21 ..... started mapping
+Dec 03 11:04:37 ..... finished mapping
+Dec 03 11:04:38 ..... started sorting BAM
+Dec 03 11:05:15 ..... finished successfully
+	/courses/BIOL2406.202710/shared/star_env/bin/STAR-avx2 --genomeDir GenomeDir --readFilesIn fastq_files/SRR1039522_1.fastq fastq_files/SRR1039522_2.fastq --runThreadN 16 --outFileNamePrefix bams/SRR1039522_ --outSAMtype BAM SortedByCoordinate --quantMode GeneCounts --limitBAMsortRAM 20000000000
+	STAR version: 2.7.11b   compiled: 2025-11-14T12:06:42+0000 :/opt/conda/conda-bld/star_1763121846936/work/source
+Dec 03 11:05:17 ..... started STAR run
+Dec 03 11:05:17 ..... loading genome
+Dec 03 11:05:33 ..... started mapping
+Dec 03 11:07:16 ..... finished mapping
+Dec 03 11:07:18 ..... started sorting BAM
+Dec 03 11:08:02 ..... finished successfully
