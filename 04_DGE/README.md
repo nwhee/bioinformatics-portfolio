@@ -51,7 +51,7 @@ albuterol:
   - Output files and directories
     - Data figures in results/
 
-+## Reference files (not on GitHub; too large; can be provided upon request)
+## Reference files (not on GitHub; too large; can be provided upon request)
 
 Genome and annotation from Ensembl, release 115 (GRCh38), saved in `ref/`:
 (I copied them from a previous project)
