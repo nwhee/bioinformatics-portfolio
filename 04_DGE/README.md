@@ -14,7 +14,7 @@ I understand that it's possible to just have one set of scripts and to change th
 
 ## Contents and Locations
 
-**ALL output figures from data analysis (PCA, Heatmap) can be found in /courses/BIOL2406.202710/students/ding.jo/bioinformatics-portfolio/04_DGE/<treatment>/results/<treatment>, where treatment is the corresponding treatment for that experiment.**
+**ALL output figures from data analysis (PCA, Heatmap) can be found in /courses/BIOL2406.202710/students/ding.jo/bioinformatics-portfolio/04_DGE/*treatment*/results/*treatment*, where treatment is the corresponding treatment for that experiment.**
 
 For example, the figures for dexamethasone are found at /courses/BIOL2406.202710/students/ding.jo/bioinformatics-portfolio/04_DGE/dexamethasone/results/dex.  
 
