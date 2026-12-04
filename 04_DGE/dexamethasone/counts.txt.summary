@@ -1,0 +1,15 @@
+Status	bams/SRR1039508_Aligned.sortedByCoord.out.bam	bams/SRR1039509_Aligned.sortedByCoord.out.bam	bams/SRR1039512_Aligned.sortedByCoord.out.bam	bams/SRR1039513_Aligned.sortedByCoord.out.bam	bams/SRR1039516_Aligned.sortedByCoord.out.bam	bams/SRR1039517_Aligned.sortedByCoord.out.bam	bams/SRR1039520_Aligned.sortedByCoord.out.bam	bams/SRR1039521_Aligned.sortedByCoord.out.bam
+Assigned	18819742	17259264	23496541	14146304	22539048	28731813	17695245	19716220
+Unassigned_Unmapped	0	0	0	0	0	0	0	0
+Unassigned_Read_Type	0	0	0	0	0	0	0	0
+Unassigned_Singleton	0	0	0	0	0	0	0	0
+Unassigned_MappingQuality	0	0	0	0	0	0	0	0
+Unassigned_Chimera	0	0	0	0	0	0	0	0
+Unassigned_FragmentLength	0	0	0	0	0	0	0	0
+Unassigned_Duplicate	0	0	0	0	0	0	0	0
+Unassigned_MultiMapping	2923613	2313952	2971102	1685278	3076050	3495080	2200930	2610631
+Unassigned_Secondary	0	0	0	0	0	0	0	0
+Unassigned_NonSplit	0	0	0	0	0	0	0	0
+Unassigned_NoFeatures	824786	741582	1064484	540885	1084698	1307091	828261	778380
+Unassigned_Overlapping_Length	0	0	0	0	0	0	0	0
+Unassigned_Ambiguity	1748135	1541521	2014271	1169481	2024721	2423172	1527962	1603999

@@ -1,0 +1,12 @@
+# Large data files: not stored on GitHub (see README for sources and locations)
+ref/
+sra_files/
+fastq_files/
+bams/
+GenomeDir/
+*.fa
+*.fa.gz
+*.gtf
+*.gtf.gz
+*.fastq
+*.bam

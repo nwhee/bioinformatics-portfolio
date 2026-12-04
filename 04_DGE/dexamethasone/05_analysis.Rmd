@@ -1,0 +1,130 @@
+---
+title: "DESeq2 Analysis"
+dataset: 
+author: 
+date: "`r Sys.Date()`"
+output: html_document
+params:
+  out_dir: "results/treatment"
+---
+
+``` {r setup, include = FALSE, dev = "ragg_png"}
+# This cluster's R can't make PNGs itself, so use the ragg package for all plots
+knitr::opts_chunk$set(dev = "ragg_png")
+```
+
+## 0. Load the DESeq2 object
+
+`04_build_dds.R` saved the DESeq2 object, along with its settings (contrast and
+cutoffs), to `dds.rds` in the output folder. `readRDS()` loads it back.
+``` {r}
+library(DESeq2)
+
+out_dir <- params$out_dir
+dds <- readRDS(file.path(out_dir, "dds.rds"))
+```
+
+## 1. Transform the counts for PCA
+
+PCA assumes variables are on a comparable scale. Raw counts are not: highly
+expressed genes have much larger variance than lightly expressed ones, so a PCA
+on raw counts would reflect little more than which genes are abundant.
+
+The variance stabilizing transformation puts counts on a log-like scale and
+flattens the relationship between mean and variance.
+
+```{r vst}
+vsd <- vst(dds, blind = TRUE)
+```
+
+`blind = TRUE` tells the transformation to ignore the experimental design, which
+is what you want for an unbiased look at your samples.
+
+---
+
+## 2. Plot the PCA
+
+```{r pca, fig.width=6, fig.height=4}
+pca <- plotPCA(vsd, intgroup = "exp")
+pca
+
+# Save PCA plot
+ragg::agg_png(file.path(out_dir, "pca.png"), width = 1200, height = 800, res = 150)
+print(pca)
+dev.off()
+```
+
+And colored by cell line instead:
+
+```{r pca-cell, fig.width=6, fig.height=4}
+plotPCA(vsd, intgroup = "cell")
+```
+
+``` {r}
+dds <- DESeq(dds)
+res <- results(dds)
+res
+
+sigs <- na.omit(res)
+sigs <- sigs[sigs$padj < 0.05,]
+sigs
+
+sigs.s <- sigs[order(sigs$padj), ]
+sigs.s
+
+sigs.df <- as.data.frame(sigs.s)
+sigs.df
+
+top50 <- head(rownames(sigs.df), 50)
+top50
+
+if (!requireNamespace("BiocManager", quietly = TRUE))
+    install.packages("BiocManager", repos = "https://cloud.r-project.org")
+
+# Install the annotation interface package
+pkgs <- c("AnnotationDbi", "org.Hs.eg.db", "ComplexHeatmap")
+
+for (p in pkgs) {
+  if (!requireNamespace(p, quietly = TRUE)) {
+    # update = FALSE and ask = FALSE stop it from pausing to ask about
+    # updating other packages, which would hang a batch job
+    BiocManager::install(p, update = FALSE, ask = FALSE)
+  }
+}
+
+# Load it into your active workspace
+library(AnnotationDbi)
+library(org.Hs.eg.db)
+
+# Match the gene symbols to the FB#
+sigs.df$symbol <- mapIds(org.Hs.eg.db, keys = rownames(sigs.df), keytype = "ENSEMBL", column = "SYMBOL")
+# Use the Ensembl ID for any gene without a symbol
+sigs.df$symbol <- ifelse(is.na(sigs.df$symbol), rownames(sigs.df), sigs.df$symbol)
+sigs.df
+
+# adjusted p-value
+adj_p_value <- 0.05 / length(vsd)
+
+# Convert to z-scores for the heatmap
+mat <- counts(dds, normalized = TRUE)[top50, ]
+mat.z <- t(apply(mat, 1, scale))
+
+# # apply() drops the sample names, so put them back
+colnames(mat.z) <- colnames(mat)
+mat.z
+
+# BiocManager::install("ComplexHeatmap")
+library(ComplexHeatmap)
+
+# Generate heatmap for top 50 hits
+h <- Heatmap(mat.z, cluster_rows = T, cluster_columns = T, column_labels = colnames(mat.z), name = "Z-score", row_labels = sigs.df[rownames(mat.z),]$symbol)
+h
+
+# Save heatmap
+ragg::agg_png(file.path(out_dir, "my_heatmap.png"), width = 800, height = 1400, res = 150)
+draw(h)
+dev.off()
+
+# Save dataframe of significant results
+write.csv(sigs.df, file = file.path(out_dir, "sigs_df.csv"))
+```
