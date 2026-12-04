@@ -14,6 +14,10 @@ I understand that it's possible to just have one set of scripts and to change th
 
 ## Contents and Locations
 
+*ALL output figures from data analysis (PCA, Heatmap) can be found in /courses/BIOL2406.202710/students/ding.jo/bioinformatics-portfolio/04_DGE/<treatment>/results/<treatment>, where treatment is the corresponding treatment for that experiment.*
+
+For example, the figures for dexamethasone are found at /courses/BIOL2406.202710/students/ding.jo/bioinformatics-portfolio/04_DGE/dexamethasone/results/dex.  
+
 Github Address: github.com/nwhee
 
 generic:
@@ -31,14 +35,21 @@ generic:
   - accession.txt: contains accession numbers for accessing read files
   - samples.csv: contains information for each sample on cell line and treatment
   - ref: contains input files (reference sequence and annotation file)
+  - README.md: contains instructions for running the pipeline
 
 dexamethasone:
 - path: /courses/BIOL2406.202710/students/ding.jo/bioinformatics-portfolio/04_DGE/dexamethasone 
-- Contains all files in generic, along with output data files for dexamethasone experiment
+- Contains:
+  - all files in generic
+  - Output files and directories
+    - Data figures in results/
 
 albuterol:
 - path: /courses/BIOL2406.202710/students/ding.jo/bioinformatics-portfolio/04_DGE/albuterol
-- Contains all files in generic, along with output data files for albuterol experiment
+- Contains: 
+  - all files in generic
+  - Output files and directories
+    - Data figures in results/
 
 +## Reference files (not on GitHub; too large; can be provided upon request)
 
@@ -47,8 +58,9 @@ Genome and annotation from Ensembl, release 115 (GRCh38), saved in `ref/`:
 - Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz
 - Homo_sapiens.GRCh38.116.gtf.gz
 
-Raw reads (SRA), alignments (bams/) and the STAR index (GenomeDir/) are also not on GitHub. They are on the cluster at:
-/courses/BIOL2406.202710/students/ding.jo/bioinformatics-portfolio/04_DGE/dexamethasone
+Raw reads (SRA), fastq files, alignments (bams/) and the STAR index (GenomeDir/) are also not on GitHub. 
+
+They are not located on the cluster because I was notified that the /BIOL2406.202710 courses directory was running out of space, albeit because I had downloaded a bunch of files, which I have now deleted. I didn't want to add more large files to that.
 
 ## Program Version
 
