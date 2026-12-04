@@ -26,4 +26,4 @@ samples.csv
 04_build_dds.sh
 - TREATMENT and CONTROL
 
-*Ensure that the TREATMENT and CONTROL match what is listed in conditions in samples.csv*
+**Ensure that the TREATMENT and CONTROL match what is listed in conditions in samples.csv**
