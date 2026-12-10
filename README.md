@@ -4,7 +4,7 @@
 
 **Course:** BIOL 2406 - Introduction to Bioinformatics
 
-**Semester:** Spring 2026
+**Semester:** Fall 2026
 
 ## About This Portfolio
 
@@ -39,3 +39,8 @@ Data files will generally be located in the corresponding folder in: /courses/BI
 04_DGE:
 - located in the 04_DGE folder
 - path: /courses/BIOL2406.202710/students/ding.jo/bioinformatics-portfolio/04_DGE
+
+05_Phylo:
+- located in the 05_Phylo folder
+- path: /courses/BIOL2406.202710/students/ding.jo/bioinformatics-portfolio/05_Phylo
+
