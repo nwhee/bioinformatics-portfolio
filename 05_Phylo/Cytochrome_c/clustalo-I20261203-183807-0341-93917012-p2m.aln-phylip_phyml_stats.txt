@@ -1,0 +1,58 @@
+
+ oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo
+                                  ---  PhyML 3.3.20260528  ---                                             
+                            https://github.com/stephaneguindon/phyml/                      
+                             Copyright CNRS - Universite Montpellier                                 
+ oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo
+
+. Sequence filename: 			clustalo-I20261203-183807-0341-93917012-p2m.aln-phylip
+. Data set: 				#1
+. Initial tree: 			BioNJ
+. Model of amino acids substitution: 	LG
+. Integrated length (IL) model: 	no
+. Number of taxa: 			15
+. Log-likelihood: 			-772.87455
+. Unconstrained log-likelihood: 	-441.44899
+. Composite log-likelihood: 		-4553.67739
+. Parsimony: 				91
+. Tree size: 				1.31358
+. Discrete gamma model: 		Yes
+  - Number of classes: 			4
+  - Gamma shape parameter: 		1.000
+  - Relative rate in class 1: 		0.13695 [freq=0.250000] 		
+  - Relative rate in class 2: 		0.47675 [freq=0.250000] 		
+  - Relative rate in class 3: 		1.00000 [freq=0.250000] 		
+  - Relative rate in class 4: 		2.38629 [freq=0.250000] 		
+. Amino-acid frequencies
+- f(Ala)= 0.062065 f(Arg)= 0.019633 f(Asn)= 0.046232
+- f(Asp)= 0.035465 f(Cys)= 0.019633 f(Gln)= 0.025966
+- f(Glu)= 0.072831 f(Gly)= 0.124129 f(His)= 0.027866
+- f(Ile)= 0.061431 f(Leu)= 0.058265 f(Lys)= 0.170361
+- f(Met)= 0.030399 f(Phe)= 0.035465 f(Pro)= 0.033566
+- f(Ser)= 0.018999 f(Thr)= 0.079797 f(Trp)= 0.009500
+- f(Tyr)= 0.040532 f(Val)= 0.027866
+
+. Run ID:				none
+. Random seed:				1796923185
+. Subtree patterns aliasing:		no
+. Version:				3.3.20260528
+. Time used:				0h0m3s (3 seconds)
+
+ oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo
+ Suggested citations:
+ S. Guindon, JF. Dufayard, V. Lefort, M. Anisimova, W. Hordijk, O. Gascuel
+ "New algorithms and methods to estimate maximum-likelihood phylogenies: assessing the performance of PhyML 3.0."
+ Systematic Biology. 2010. 59(3):307-321.
+
+ S. Guindon & O. Gascuel
+ "A simple, fast, and accurate algorithm to estimate large phylogenies by maximum likelihood"
+ Systematic Biology. 2003. 52(5):696-704.
+ oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo
+
+
+ Please consider making a donation to support PhyML development by clicking on the following link:
+
+          https://fondation-cnrs.org/faire-un-don/
+
+              ~ Thank you ! ~
+
