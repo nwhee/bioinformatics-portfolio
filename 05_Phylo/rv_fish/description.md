@@ -1,0 +1,3 @@
+# What was done (data, analyses, outcome and significance)
+The data was aligned retrovirus sequences from various fish species.
+The alignment was imaged using phangorn. After preparing the data, a tree was built using a neighbor-joining method. After comparing models and picking the one with the lowest AIC, a maximum-likelihood tree was created and the two trees were compared. Bootstrap support was determined for each node (strong support for every node), and a final tree was created using ggtree. The NJ and ML trees were fairly similar with a few differences, indicating some confidence in the final tree.
