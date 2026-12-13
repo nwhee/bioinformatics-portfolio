@@ -16,6 +16,14 @@ Cytochrome_c
   - alignment_screenshot.png: screenshot of alignment
   - tree_screenshot.png + rerooted_tree_screenshot.png: screenshots of tree
 
+rv_fish:
+- path: /courses/BIOL2406.202710/students/ding.jo/bioinformatics-portfolio/05_Phylo/rv_fish
+- contains:
+  - RV_seqs_in_fish.Rmd: completed R markdown script for RV_seqs_in_fish.Rmd
+  - fish_alignment_cropped.png + fish_alignment_wide.png: PNG of alignment
+  - fish_tree.png: PNG of final trees
+  - description.md: text describing what was done (data, analyses, outcome and significance)
+
 ## Program Version
 GNU bash, version 5.1.8(1)-release (x86_64-redhat-linux-gnu)
 
