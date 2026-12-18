@@ -1,0 +1,20 @@
+# Broad Institute
+
+## Purpose
+This directory contains all files and data associated with the Phylogenetics module.
+
+## Dataset
+This dataset contains gene read counts from RNA-seq of *Drosophila melanogaster*cells. The reads come from the pasilla dataset, where treated samples had RNAi knockdown of the pasilla gene, and untreated samples were controls.
+
+## Samples
+There are 3 treated and 4 untreated samples. Both groups contain single-read and paired-end reads.
+
+## Contents and Locations
+Github Address: github.com/nwhee
+
+- analysis.Rmd: contains the analysis from the RStudio session
+- analysis.html: the output file from knitting analysis.Rmd
+- All files ending in .png are plots/graphs.
+
+## Data
+Original and modified data files can be provided upon request.
