@@ -1,0 +1,242 @@
+---
+title: "Data Analysis for Broad Institute Task"
+author: "Jonathan Ding"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Install packages
+``` {r install-package}
+if(!requireNamespace("BiocManager", quietly = TRUE))
+  install.packages("BiocManager")
+
+# Install packages that are not already installed
+pkgs <- c("DESeq2", "org.Dm.eg.db", "AnnotationDbi", "ComplexHeatmap")
+
+for (p in pkgs) {
+  if (!requireNamespace(p, quietly = TRUE)) {
+    BiocManager::install(p)
+  }
+}
+```
+
+## Load packages
+``` {r load-package}
+library(DESeq2)
+```
+
+## Read in the counts table
+``` {r read-counts}
+# read in counts
+counts_raw <- read.delim("BI_gene_counts.tsv", row.names = 1,
+                         comment.char = "#", check.names = FALSE)
+
+# look over counts_raw
+dim(counts_raw)
+colnames(counts_raw)
+head(counts_raw)
+```
+
+## Convert to a matrix of integers for DESeq2
+``` {r convert-to-matrix}
+counts <- as.matrix(counts_raw)
+```
+
+``` {r check-class}
+# check the classes
+class(counts_raw)  # should be data.frame
+class(counts)      # should be matrix
+```
+
+## Create the sample information table
+Sample information table: one row per sample, one column per variable
+```{r sample-information}
+# Read in the sample info csv file
+# It has the information, just needs to be reformatted
+coldata <- read.csv("BI_sample_info.csv", row.names = 1)
+# Remove the "fb" from each sample name to match counts
+rownames(coldata) <- sub("fb$", "", rownames(coldata))
+# Reorder the columns to match counts
+coldata <- coldata[colnames(counts), ]
+```
+
+Checking that counts matches with the sample information table - should return TRUE
+``` {r check-coldata}
+# Check that columns in counts are aligned with rows in coldata
+all(colnames(counts) == rownames(coldata))
+```
+
+Setting the reference level here prevents R from ordering the factor levels
+alphabetically, which would make "treated" the reference.
+``` {r set-reference}
+# Convert the columns to factor
+coldata$condition <- factor(coldata$condition)
+
+coldata$condition <- relevel(coldata$condition, ref = "untreated")
+```
+
+Checking that the levels are correct - should return untreated first
+``` {r check-levels}
+levels(coldata$condition)
+```
+
+## Build the DESeqDataSet
+``` {r dds}
+# Condition is the variable of interest 
+# also accounting for differences in type (single-read vs paired-end)
+dds <- DESeqDataSetFromMatrix(
+  countData = counts,
+  colData = coldata,
+  design = ~ type + condition 
+)
+```
+
+## Remove genes with little data
+Genes that were not detected in the samples do not carry much information and
+will be removed.
+``` {r filter-genes}
+info_genes <- rowSums(counts(dds)) >= 10
+dds <- dds[info_genes, ]
+```
+
+## Transform the counts for PCA
+The variance stabilizing transformation puts counts on a log-like scale and
+flattens the relationship between mean and variance.
+```{r vst}
+vsd <- vst(dds, blind = TRUE)
+```
+
+## Plot PCA
+Colored by condition (untreated, treated)
+``` {r pca-plot}
+conditionPCA <- plotPCA(vsd, intgroup = "condition")
+conditionPCA
+```
+We see that the condition does explain much of the variance between samples.
+
+Colored by type (single-read, paired-end)
+``` {r pca-plot-type}
+typePCA <- plotPCA(vsd, intgroup = "type")
+typePCA
+```
+We also see that the type does explain some of the variance between samples.
+
+``` {r save-PCA}
+# Save pca plots as png
+png("condition_pca.png", width = 800, height = 1000, res = 150)
+print(conditionPCA)
+dev.off()
+
+png("type_pca.png", width = 800, height = 1000, res = 150)
+print(typePCA)
+dev.off()
+```
+
+## Prepare data for heatmap
+``` {r heatmap-prep}
+# Create DESeq object
+dds <- DESeq(dds)
+
+# Results of analysis
+res <- results(dds, contrast = c("condition", "treated", "untreated"))
+head(res)
+
+# threshold of significance
+# ignore NA values
+sigs <- na.omit(res)
+sigs <- sigs[sigs$padj < 0.05, ]
+head(sigs)
+
+# Order results by adjusted p-value
+sigs.s <- sigs[order(sigs$padj), ]
+head(sigs.s)
+
+# Save results as data frame
+sigs.df <- as.data.frame(sigs.s)
+head(sigs.df)
+tail(sigs.df)
+
+# Select the 50 most differentially expressed genes
+top50 <- head(rownames(sigs.df), 50)
+head(top50)
+
+# Load libraries
+library(AnnotationDbi)
+library(org.Dm.eg.db)
+library(ComplexHeatmap)
+
+# Match gene symbols to FB#
+sigs.df$symbol <- mapIds(org.Dm.eg.db, keys = rownames(sigs.df), keytype = "FLYBASE", column = "SYMBOL")
+head(sigs.df)
+
+# Convert to z-scores
+mat <- counts(dds, normalized = TRUE)[top50, ]
+mat.z <- t(apply(mat, 1, scale))
+
+# Transform the matrix
+colnames(mat.z) <- rownames(coldata)
+head(mat.z)
+```
+
+## Generate heatmap
+``` {r heatmap}
+# Resized the height per row and font size for readability
+h <- Heatmap(mat.z, cluster_rows = T, cluster_columns = T,
+            column_labels = colnames(mat.z), name = "Z-score",
+            row_labels = sigs.df[rownames(mat.z),]$symbol,
+            height = nrow(mat.z) * unit(1.5, "mm"),
+            row_names_gp = gpar(fontsize = 5))
+h
+```
+
+``` {r save-heatmap}
+# Save heatmap as png
+png("pasilla_heatmap.png", width = 800, height = 1000, res = 150)
+draw(h)
+dev.off()
+```
+
+## Generate barplot
+This barplot shows the total counts per samples, comparing how deeply each
+sample was sequenced.
+```{r barplot}
+library(ggplot2)
+
+lib_sizes <- data.frame(sample = colnames(counts),
+                        total = colSums(counts),
+                        condition = coldata$condition)
+
+barplot <- ggplot(lib_sizes, aes(x = sample, y = total, fill = condition)) +
+  geom_col() +
+  labs(x = "Sample", y = "Total counts",
+       fill = "Condition", title = "Library size per sample") +
+  theme_minimal()
+
+barplot
+```
+
+``` {r save-barplot}
+png("barplot.png", width = 1000, height = 800, res = 150)
+print(barplot)
+dev.off()
+```
+
+## Generate MA plot
+Plots each gene's log2 fold change against its mean normalized expression, with
+significant genes highlighted. Shows whether significant changes occur across 
+all expression levels or mostly among highly or lowly expressed genes.
+``` {r plot}
+ma_plot <- plotMA(res, ylim = c(-3, 3))
+ma_plot
+```
+
+``` {r save-maplot}
+png("ma_plot.png", width = 1000, height = 800, res = 150)
+plotMA(res, ylim = c(-3, 3))
+dev.off()
+```
+
