@@ -14,6 +14,7 @@ Github Address: github.com/nwhee
 
 - analysis.Rmd: contains the analysis from the RStudio session
 - analysis.html: the output file from knitting analysis.Rmd
+- summary.md: contains an explanation of approach, key findings, and any decisions and reasoning
 - All files ending in .png are plots/graphs.
 
 ## Data
