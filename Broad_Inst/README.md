@@ -12,10 +12,19 @@ There are 3 treated and 4 untreated samples. Both groups contain single-read and
 ## Contents and Locations
 Github Address: github.com/nwhee
 
-- analysis.Rmd: contains the analysis from the RStudio session
-- analysis.html: the output file from knitting analysis.Rmd
-- summary.md: contains an explanation of approach, key findings, and any decisions and reasoning
-- All files ending in .png are plots/graphs.
+Analysis:
+- path: /courses/BIOL2406.202710/students/ding.jo/bioinformatics-portfolio/Broad_Inst/Analysis
+- contains:
+  - analysis.Rmd: contains the analysis from the RStudio session
+  - analysis.html: the output file from knitting analysis.Rmd
+  - summary.md: contains an explanation of approach, key findings, and any decisions and reasoning
+  - All files ending in .png are plots/graphs.
+
+Interview:
+- path: /courses/BIOL2406.202710/students/ding.jo/bioinformatics-portfolio/Broad_Inst/Interview
+- contains:
+  - transcript.md: full transcript of the mock Claude interview
+  - reflection.md: reflection on the interview and analysis
 
 ## Data
 Original and modified data files can be provided upon request.
